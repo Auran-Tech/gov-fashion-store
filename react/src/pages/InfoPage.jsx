@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next';
 export default function InfoPage() {
+  const {t,i18n}=useTranslation();
   return <section className="page14 gov-list-page">
-    <small>CUSTOMER CARE</small><h1>Here to help.</h1>
-    <p>Delivery and returns policies are placeholders for this interactive demo. There is no live order processing.</p>
-    <details><summary>Size & sizing</summary><p>Sample sizes S–XL.</p></details>
-    <details><summary>Payment</summary><p>The checkout simulates cash on delivery. No money is collected.</p></details>
-    <a href="#shop" className="primary">Explore the collection ↗</a>
+    <small>{t('copy54')}</small><h1>{t('copy55')}</h1>
+    <p>{t('copy56')}</p>
+    <details><summary>{t('copy7')}</summary><p>{t('copy57')}</p></details>
+    <details><summary>{t('copy58')}</summary><p>{t('copy59')}</p></details>
+    <a href="#shop" className="primary">{t('copy24')}</a>
   </section>;
 }

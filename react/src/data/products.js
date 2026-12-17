@@ -14,9 +14,9 @@ export const originalOfferPrices = { 0: 1099, 3: 999, 5: 1199 };
 export const latestProductIds = [6, 5, 4, 3];
 
 export const looks = [
-  { id: 0, nameAr: 'هودي أساسي', name: 'The Everyday', products: [1, 4], image: asset('outfit0.jpg') },
-  { id: 1, nameAr: 'قميص خارجي أخضر', name: 'Off Duty', products: [0, 5], image: asset('outfit1.jpg') },
-  { id: 2, nameAr: 'كنزة مضلعة', name: 'Quiet Luxury', products: [2, 6], image: asset('outfit2.jpg') }
+  { id: 0, nameAr: 'الإطلالة اليومية', name: 'The Everyday', products: [1, 4], image: asset('outfit0.jpg') },
+  { id: 1, nameAr: 'وقت الراحة', name: 'Off Duty', products: [0, 5], image: asset('outfit1.jpg') },
+  { id: 2, nameAr: 'أناقة هادئة', name: 'Quiet Luxury', products: [2, 6], image: asset('outfit2.jpg') }
 ];
 export const media = {
   logo: asset('logo.png'),
