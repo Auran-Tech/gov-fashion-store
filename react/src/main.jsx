@@ -59,7 +59,7 @@ const useStore=()=>React.useContext(StoreContext);
      <a className="pic" href={'#product/'+id}><img src={image(p.image)} alt={p.name} loading="lazy"/></a>
      <button className={'heart '+(wish.includes(id)?'saved':'')} aria-label={wish.includes(id)?'Remove from wishlist':'Save product'} aria-pressed={wish.includes(id)} onClick={()=>toggleWish(id)}>{ICON.heart}</button>
      <div className="compact-info"><div className="compact-title"><div><h3><a href={'#product/'+id}>{p.name}</a></h3><b>{money(p.price)}</b>{offer&&original&&<del className="old17">{money(original)}</del>}</div>
-       <button className="fold12" aria-label={expanded?'Hide purchase options':'Show purchase options'} aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}>{expanded?'−':'+'}</button></div>
+       <button className="fold12" aria-label={expanded?'Hide purchase options':'Show purchase options'} aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12"/><path className="fold-vertical" d="M12 6v12"/></svg></button></div>
        <div className="compact-fold"><div className="compact-controls"><Sizes value={size} onChange={setSize}/><button className="buy" onClick={e=>add(id,size,1,e.currentTarget)}>{ICON.bag}<span>Add to bag</span></button></div></div>
      </div>
    </article>;
@@ -100,8 +100,8 @@ function App(){
  const [order,setOrder]=useState(null);
  const [scrolled,setScrolled]=useState(false);
  const timer=useRef(0);
- useEffect(()=>{localStorage.setItem('gov11bag',JSON.stringify(bag))},[bag]);
- useEffect(()=>{localStorage.setItem('gov11wish',JSON.stringify(wish))},[wish]);
+ useEffect(()=>{try{localStorage.setItem('gov11bag',JSON.stringify(bag))}catch{}},[bag]);
+ useEffect(()=>{try{localStorage.setItem('gov11wish',JSON.stringify(wish))}catch{}},[wish]);
  useEffect(()=>{const f=()=>setScrolled(window.scrollY>35);window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f)},[]);
  useEffect(()=>{setMobileOpen(false);setSearchOpen(false)},[route]);
  useEffect(()=>{const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver' in window))return;const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('waiting');e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal9,.feature,.manifest,.tile').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal9','waiting');obs.observe(el)}});return()=>obs.disconnect()},[route,category,search,sort,bag,wish,look]);
