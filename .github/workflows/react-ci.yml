@@ -1,0 +1,24 @@
+name: React storefront CI
+on:
+  push:
+    branches: [feature/react-v18-migration, main]
+    paths: ['react/**', '.github/workflows/react-ci.yml']
+  pull_request:
+    paths: ['react/**', '.github/workflows/react-ci.yml']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: react
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: react/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Build storefront
+        run: npm run build
