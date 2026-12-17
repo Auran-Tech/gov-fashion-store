@@ -4,6 +4,7 @@ import Catalog from '../components/shop/Catalog';
 import ProductGrid from '../components/shop/ProductGrid';
 import { products } from '../data/products';
 import StylistEdit from '../components/home/StylistEdit';
+import Icon from '../components/ui/Icon';
 import { useStore } from '../store/StoreProvider';
 
 function Pairing() {
@@ -19,6 +20,6 @@ function Pairing() {
 export default function HomePage() {
   return <><Lookbook/><Collections/><Catalog/><StylistEdit/><Pairing/>
     <section className="latest12 section"><div className="ward-intro"><div><small>06 / THE LATEST DROP</small><h2>Fresh <em>perspectives.</em></h2></div><p>Explore the latest additions to the GOV demo edit.</p></div><ProductGrid products={products.slice(-4)}/></section>
-    <section className="promise12"><small>07 / THE GOV PROMISE</small><h2>Considered from start to finish.</h2><div className="service-strip"><div><span>⇢</span><span><strong>Delivery across Egypt</strong><p>Demo delivery options</p></span></div><div><span>↶</span><span><strong>Easy returns</strong><p>Policy to be confirmed</p></span></div><div><span>◈</span><span><strong>Simple checkout</strong><p>Cash on delivery demo</p></span></div><div><span>⌑</span><span><strong>Find your fit</strong><p>Sizes S–XL</p></span></div></div></section>
+    <section className="promise12"><small>07 / THE GOV PROMISE</small><h2>Considered from start to finish.</h2><div className="service-strip"><div><Icon name="truck"/><span><strong>Delivery across Egypt</strong><p>Demo delivery options</p></span></div><div><Icon name="return"/><span><strong>Easy returns</strong><p>Policy to be confirmed</p></span></div><div><Icon name="shield"/><span><strong>Simple checkout</strong><p>Cash on delivery demo</p></span></div><div><Icon name="support"/><span><strong>Find your fit</strong><p>Sizes S–XL</p></span></div></div></section>
   </>;
 }
