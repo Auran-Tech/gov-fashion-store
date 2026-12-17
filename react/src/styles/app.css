@@ -109,3 +109,5 @@ html[dir=rtl] .gov-language-panel{text-align:start}
 html[dir=rtl] :is(h1,h2,h3,small,button,input,select,textarea){font-family:Arial,sans-serif;letter-spacing:normal}html[dir=rtl] .gov-hero .mini select{margin-left:0;margin-inline-start:auto}html[dir=rtl] .gov-checkout-form input[type=tel],html[dir=rtl] .gov-checkout-form input[type=email]{direction:ltr;text-align:right}html[dir=rtl] .collection-track{direction:rtl}html[dir=rtl] .arrows svg,html[dir=rtl] .collection-arrow svg{transform:scaleX(-1)}
 @media(max-width:600px){.nav-actions{gap:3px}.nav-icon-link{padding:5px}.gov-language-root{font-size:11px}.gov-language-value{gap:2px}.gov-language-value svg{width:12px}}
 @media(prefers-reduced-motion:reduce){.gov-language-panel{animation:none}}
+
+.gov-language-native{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;max-width:90px;padding:4px 0}.gov-language-native:focus-visible{outline:2px solid currentColor;outline-offset:2px}
