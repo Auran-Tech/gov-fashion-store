@@ -27,8 +27,10 @@ try{
  assert(await page.locator('#count').innerText()==='2','Add complete look failed');
  await page.locator('header [aria-label="Shopping bag"]').click();
  await page.waitForURL(/#cart$/);
+ await page.locator('.cart14').first().waitFor();
  assert(await page.locator('.cart14').count()===2,'Cart lines missing');
  await page.reload();
+ await page.locator('.cart14').first().waitFor();
  assert(await page.locator('#count').innerText()==='2','Cart localStorage persistence failed');
  await page.locator('a[href="#checkout"]').first().click();
  await page.waitForURL(/#checkout$/);
@@ -47,6 +49,7 @@ try{
  await page.locator('#search').fill('');
  await page.locator('.catalogbar button').nth(2).click();
  assert((await page.locator('#catalog .rackmeta').innerText()).includes('1 PIECES'),'Category filter failed');
+ await page.locator('.catalogbar button').first().click();
  await page.locator('a[href="#product/0"]').first().click();
  await page.waitForURL(/#product\/0$/);
  assert((await page.locator('.detail h1').innerText()).includes('Hoodie'),'Product detail failed');
@@ -56,9 +59,11 @@ try{
  await page.locator('.detail .under').click();
  assert(await page.locator('#wishCount').innerText()==='1','Wishlist toggle failed');
  await page.goto(base+'#wishlist');
+ await page.locator('.rack .tile').first().waitFor();
  assert(await page.locator('.rack .tile').count()>=1,'Wishlist route failed');
  await page.setViewportSize({width:390,height:844});
  await page.goto(base+'#home');
+ await page.locator('.menu-toggle').waitFor({state:'visible'});
  assert(await page.locator('.menu-toggle').isVisible(),'Responsive menu missing');
  await mkdir('test-results',{recursive:true});
  await page.screenshot({path:'test-results/react-mobile.png',fullPage:true});
