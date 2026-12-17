@@ -9,7 +9,8 @@ export default function Header() {
   const [search, setSearch] = useState('');
   const navigate = () => {
     window.location.hash = 'shop';
-    window.dispatchEvent(new CustomEvent('gov:search', { detail: search }));
+    // Wait until the route's catalog has subscribed to the cross-page search event.
+    window.setTimeout(() => window.dispatchEvent(new CustomEvent('gov:search', { detail: search })), 30);
     setSearchOpen(false);
   };
   return (
