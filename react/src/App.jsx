@@ -1,77 +1,37 @@
-import { useEffect, useRef, useState } from 'react';
-import originalPage from '../../GOV-V18.html?raw';
+import { StoreProvider } from './store/StoreProvider';
+import { useHashRoute } from './hooks/useHashRoute';
+import Header from './components/layout/Header';
+import Footer from './components/layout/Footer';
+import HomePage from './pages/HomePage';
+import ShopPage from './pages/ShopPage';
+import ProductPage from './pages/ProductPage';
+import WishlistPage from './pages/WishlistPage';
+import CartPage from './pages/CartPage';
+import CheckoutPage from './pages/CheckoutPage';
+import ConfirmationPage from './pages/ConfirmationPage';
+import EditPage from './pages/EditPage';
+import InfoPage from './pages/InfoPage';
+import './styles/legacy.css';
+import './styles/app.css';
 
-/**
- * Visual-parity migration: React owns the page lifecycle and the app shell.
- * The legacy storefront behavior is currently loaded in a scoped compatibility
- * layer so every existing route, interaction and bundled image remains intact.
- *
- * Do not mistake this adapter for the final declarative React rewrite.
- * Replace the legacy sections with React components incrementally, with
- * screenshot/interaction regression tests for each section.
- */
+function RouteContent() {
+  const route = useHashRoute();
+  if (route === 'home') return <HomePage />;
+  if (route === 'shop') return <ShopPage />;
+  if (route.startsWith('shop/')) return <ShopPage category={route.slice(5)} />;
+  if (route.startsWith('product/')) return <ProductPage key={route} id={route.slice(8)} />;
+  if (route === 'wishlist') return <WishlistPage />;
+  if (route === 'cart') return <CartPage />;
+  if (route === 'checkout') return <CheckoutPage />;
+  if (route === 'confirmation') return <ConfirmationPage />;
+  if (route === 'new-arrivals' || route === 'offers') return <EditPage type={route} />;
+  return <InfoPage />;
+}
+
 export default function App() {
-  const host = useRef(null);
-  const [phase, setPhase] = useState('loading');
-  const [message, setMessage] = useState('');
-
-  useEffect(() => {
-    const parser = new DOMParser();
-    const legacy = parser.parseFromString(originalPage, 'text/html');
-    const styleTag = legacy.querySelector('style');
-    const legacyScript = legacy.querySelector('script');
-
-    if (!styleTag || !legacyScript || !host.current) {
-      setMessage('The original storefront content could not be loaded.');
-      setPhase('error');
-      return;
-    }
-
-    // The source has one large embedded stylesheet and a single JavaScript
-    // bootstrap containing all of the original product media and interactions.
-    const style = document.createElement('style');
-    style.dataset.govReactCompatibility = 'true';
-    style.textContent = styleTag.textContent;
-    document.head.appendChild(style);
-
-    const bootstrap = document.createElement('script');
-    bootstrap.dataset.govReactCompatibility = 'true';
-    bootstrap.textContent = legacyScript.textContent;
-
-    // Inline onclick attributes in the existing V18 templates expect the
-    // original function declarations to be installed as classic global script.
-    const sourceBody = legacy.body.cloneNode(true);
-    sourceBody.querySelectorAll('script').forEach(s => s.remove());
-    host.current.innerHTML = sourceBody.innerHTML;
-
-    try {
-      document.body.appendChild(bootstrap);
-      setPhase('ready');
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Storefront initialization failed.');
-      setPhase('error');
-    }
-
-    return () => {
-      style.remove();
-      bootstrap.remove();
-      if (host.current) host.current.replaceChildren();
-    };
-  }, []);
-
-  return (
-    <>
-      {phase === 'loading' && (
-        <div role="status" style={{ padding: 32, fontFamily: 'Arial, sans-serif' }}>
-          Opening GOV collection…
-        </div>
-      )}
-      {phase === 'error' && (
-        <div role="alert" style={{ padding: 32, fontFamily: 'Arial, sans-serif' }}>
-          {message}
-        </div>
-      )}
-      <div ref={host} data-gov-react-shell style={{ display: phase === 'error' ? 'none' : 'contents' }} />
-    </>
-  );
+  return <StoreProvider>
+    <Header />
+    <main id="app"><RouteContent /></main>
+    <Footer />
+  </StoreProvider>;
 }
