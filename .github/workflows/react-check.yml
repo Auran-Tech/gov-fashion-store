@@ -1,0 +1,34 @@
+name: React storefront build
+
+on:
+  push:
+    branches:
+      - feat/react-storefront-migration
+    paths:
+      - 'react/**'
+      - '.github/workflows/react-check.yml'
+  pull_request:
+    paths:
+      - 'react/**'
+      - '.github/workflows/react-check.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: react
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build React storefront
+        run: npm run build
+      - name: Verify production assets
+        run: |
+          test -f dist/index.html
+          test -f dist/assets/logo.png
+          test -f dist/assets/hoodie.jpg
