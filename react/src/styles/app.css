@@ -114,8 +114,8 @@ html[dir=rtl] :is(h1,h2,h3,small,button,input,select,textarea){font-family:Arial
 
 /* GOV editorial language menu */
 #nav .gov-language-switcher{position:relative;display:inline-flex;flex-shrink:0;color:#f8f2e8;z-index:30}
-header#nav .nav-actions .gov-language-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 10px;border:1px solid #f8f2e85c;border-radius:24px;background:#f8f2e8!important;color:#14291e;cursor:pointer;transition:background .18s,border-color .18s;white-space:nowrap}
-header#nav .nav-actions .gov-language-button:hover,header#nav .nav-actions .gov-language-button[aria-expanded=true]{background:#e3c38a!important;border-color:#e3c38a;color:#14291e}
+header#nav .nav-actions .gov-language-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 10px;border:0;border-radius:24px;background:transparent!important;color:#f8f2e8;cursor:pointer;transition:color .18s;white-space:nowrap}
+header#nav .nav-actions .gov-language-button:hover,header#nav .nav-actions .gov-language-button[aria-expanded=true]{background:transparent!important;color:#e3c38a}
 .gov-language-code{font:600 11px/1 Arial,sans-serif;letter-spacing:.06em}
 .gov-language-chevron{transition:transform .18s}.gov-language-button[aria-expanded=true] .gov-language-chevron{transform:rotate(180deg)}
 #nav .gov-language-menu{position:absolute;inset-inline-end:0;top:calc(100% + 12px);width:182px;padding:7px;background:#fffdf8;border:1px solid #ded8cd;border-radius:12px;box-shadow:0 12px 32px #20392720;animation:gov-language-in .18s ease-out;z-index:1500;text-align:start}
