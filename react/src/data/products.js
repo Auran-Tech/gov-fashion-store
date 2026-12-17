@@ -10,6 +10,9 @@ export const products = [
   { id: 6, name: 'Olive Trousers', price: 999, image: asset('olivepants.jpg'), category: 'Trousers' }
 ];
 
+export const originalOfferPrices = { 0: 1099, 3: 999, 5: 1199 };
+export const latestProductIds = [6, 5, 4, 3];
+
 export const looks = [
   { id: 0, name: 'The Everyday', products: [1, 4], image: asset('outfit0.jpg') },
   { id: 1, name: 'Off Duty', products: [0, 5], image: asset('outfit1.jpg') },
