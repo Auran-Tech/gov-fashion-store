@@ -89,11 +89,12 @@ test('mobile navigation remains usable', async ({ page }) => {
   await expect(page.locator('#catalog')).toBeVisible();
 });
 
-test('capture original and React reference screens for manual visual parity review', async ({ page }) => {
+test('capture current desktop and mobile reference screens', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#home');
   await page.screenshot({ path: 'test-results/react-home.png', fullPage: true });
-  await page.goto('http://127.0.0.1:4174/GOV-V18.html#home');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#home');
   await expect(page.locator('#studio')).toBeVisible();
-  await page.screenshot({ path: 'test-results/v18-home.png', fullPage: true });
+  await page.screenshot({ path: 'test-results/react-home-mobile.png', fullPage: true });
 });

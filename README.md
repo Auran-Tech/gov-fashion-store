@@ -7,7 +7,6 @@ A responsive fashion storefront concept for Auran, implemented in **React 19 + V
 ## Source
 
 - [React app](./react/) — modular product catalog, lookbook, collections, product details, offers, wishlist, shopping bag, and simulated checkout.
-- [Original GOV V18](./GOV-V18.html) — preserved as a fallback and visual reference.
 - [React migration documentation](./react/README.md) — source tree, testing, and local setup.
 
 ## Development
@@ -25,7 +24,7 @@ Requires Node.js 22. Browser tests require Chromium: `npx playwright install --w
 
 ## Deployment
 
-The React app's compiled Vite output is staged as the repository root `index.html` and `assets/` by the dedicated CI workflow after tests pass. GitHub Pages publishes from `main` (root). The source project remains in `react/`; don't edit generated root assets manually.
+GitHub Actions tests and builds the React app on main, then deploys react/dist directly to GitHub Pages. Set Settings > Pages > Source to GitHub Actions. Generated build files are not committed. The original V18 and obsolete root build are retained in Git history.
 
 ## Scope
 

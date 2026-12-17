@@ -14,8 +14,6 @@ on:
     paths:
       - 'react/**'
       - '.github/workflows/react-check.yml'
-      - 'index.html'
-      - 'assets/**'
   pull_request:
     paths:
       - 'react/**'
@@ -38,7 +36,7 @@ jobs:
         run: npm test
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
-      - name: Browser interaction and visual-reference tests
+      - name: Browser interaction and responsive reference tests
         run: npm run test:e2e
       - name: Build React storefront
         run: npm run build
