@@ -2,7 +2,7 @@
 
 A feature-oriented React migration of the original [GOV V18](../GOV-V18.html) storefront. The goal is to retain the same fashion identity, imagery, animations, product catalog and demo shopping flows while replacing the monolithic HTML/JavaScript application with maintainable React.
 
-> **Status:** Work in progress on a feature branch. Core React implementation is in place. Visual pixel parity and full interaction parity with V18 have **not yet been verified**. Do not replace the live site until all acceptance criteria pass.
+> **Status:** React application implemented with functional browser tests and production build checks. V18 comparison screenshots are captured in CI; the original V18 remains available as a visual reference and fallback. Differences in small layout and interactions may remain.
 
 ## Stack
 
@@ -22,7 +22,8 @@ react/
 │   ├── components/
 │   │   ├── home/
 │   │   │   ├── Collections.jsx
-│   │   │   └── Lookbook.jsx
+│   │   │   ├── Lookbook.jsx
+│   │   │   └── StylistEdit.jsx
 │   │   ├── layout/
 │   │   │   ├── Header.jsx
 │   │   │   └── Footer.jsx
@@ -30,6 +31,8 @@ react/
 │   │       ├── Catalog.jsx
 │   │       ├── ProductCard.jsx
 │   │       └── ProductGrid.jsx
+│   │   └── ui/
+│   │       └── Icon.jsx
 │   ├── data/
 │   │   └── products.js        # Product catalog, collections, looks and media
 │   ├── hooks/
@@ -45,7 +48,7 @@ react/
 │   │   ├── EditPage.jsx
 │   │   └── InfoPage.jsx
 │   ├── store/
-│   │   └── StoreProvider.jsx  # Reducer, actions, persistence
+│   │   └── StoreProvider.jsx  # Context, actions, persistence
 │   ├── styles/
 │   │   ├── legacy.css         # Extracted V18 styles
 │   │   └── app.css            # React-specific styles and responsive corrections
@@ -66,6 +69,8 @@ npm install
 npm run dev
 npm run build
 npm run preview
+npm test
+npm run test:e2e
 ```
 
 ## Existing user data
@@ -92,7 +97,7 @@ The React store reads and writes the legacy localStorage keys `gov11bag` and `go
 
 ## Deployment policy
 
-The original root `index.html` and `GOV-V18.html` are unchanged. The React app lives only in `react/` on the feature branch. Merge and GitHub Pages deployment are intentionally left for manual approval after build/QA.
+The original root `index.html` and `GOV-V18.html` are unchanged. The React app lives only in `react/` on the feature branch. The GitHub Actions workflow runs unit and browser tests, builds the app, and stages the build into root index.html/assets when running on the migration branch. GitHub Pages publishes the root files on main.
 
 ## Design constraint
 
