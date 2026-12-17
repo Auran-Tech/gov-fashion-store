@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next';
 import { useEffect, useMemo, useState } from 'react';
 import { categories, products } from '../../data/products';
 import ProductGrid from './ProductGrid';
 
 export default function Catalog({ initialCategory='All' }) {
+  const {t}=useTranslation();
   const [category, setCategory] = useState(initialCategory);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('featured');
@@ -14,34 +16,34 @@ export default function Catalog({ initialCategory='All' }) {
   }, []);
   const visible = useMemo(() => {
     let items = products.filter(product => (category === 'All' || product.category === category)
-      && product.name.toLowerCase().includes(query.trim().toLowerCase()));
+      && (product.name+' '+product.nameAr).toLowerCase().includes(query.trim().toLowerCase()));
     if (sort === 'low') items = [...items].sort((a,b) => a.price-b.price);
     if (sort === 'high') items = [...items].sort((a,b) => b.price-a.price);
     return items;
   }, [category, query, sort]);
   return <section className="section wardrobe11" id="catalog">
     <div className="ward-intro">
-      <div><small>03 / THE WARDROBE</small><h2>Pieces to <em>live in.</em></h2></div>
-      <div><p>Find your next favourite. Select a size and make it yours, right here.</p><span className="ward-note">DIRECT FROM THE EDIT</span></div>
+      <div><small >{t('wardrobe')}</small><h2 >{t('wardTitle')} <em >{t('wardEm')}</em></h2></div>
+      <div><p >{t('wardText')}</p><span className="ward-note" >{t('direct')}</span></div>
     </div>
     <div className="ward-shell">
-      <aside className="ward-rail"><small>DISCOVER / 01—05</small>
-        <div className="catalogbar" role="group" aria-label="Product categories">
+      <aside className="ward-rail"><small >{t('discover')}</small>
+        <div className="catalogbar" role="group" aria-label={t("categories")}>
           {categories.map(name => <button key={name} className={category===name?'active':''} aria-pressed={category===name} onClick={() => setCategory(name)}>
-            {name}<sup>{products.filter(product => name==='All'||product.category===name).length}</sup>
+            {t(name)}<sup>{products.filter(product => name==='All'||product.category===name).length}</sup>
           </button>)}
         </div>
-        <div className="rail-caption">THE ART OF<br/><em>EVERYDAY.</em></div>
+        <div className="rail-caption" >{t('art')}<br/><em >{t('everyday')}</em></div>
       </aside>
       <div className="ward-main">
         <div className="wardtools">
-          <label>⌕ <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Find a piece" aria-label="Search products" /></label>
-          <select value={sort} onChange={e => setSort(e.target.value)} aria-label="Sort products">
-            <option value="featured">Featured</option><option value="low">Price: low first</option><option value="high">Price: high first</option>
+          <label>⌕ <input value={query} onChange={e => setQuery(e.target.value)} placeholder={t("findPiece")} aria-label={t("searchProducts")} /></label>
+          <select value={sort} onChange={e => setSort(e.target.value)} aria-label={t("sort")}>
+            <option value="featured" >{t('featured')}</option><option value="low" >{t('low')}</option><option value="high" >{t('high')}</option>
           </select>
         </div>
-        <div className="rackmeta"><span aria-live="polite">{visible.length} pieces</span><span>CURATED BY GOV</span></div>
-        {visible.length ? <ProductGrid products={visible} /> : <p className="empty-products">No pieces match your search.</p>}
+        <div className="rackmeta"><span aria-live="polite">{t('pieces',{count:visible.length})}</span><span >{t('curated')}</span></div>
+        {visible.length ? <ProductGrid products={visible} /> : <p className="empty-products" >{t('empty')}</p>}
       </div>
     </div>
   </section>;
