@@ -23,7 +23,7 @@ export default function Catalog({ initialCategory='All' }) {
   }, [category, query, sort]);
   return <section className="section wardrobe11" id="catalog">
     <div className="ward-intro">
-      <div><small >{t('wardrobe')}</small><h2 >{t('wardTitle')}<em >{t('wardEm')}</em></h2></div>
+      <div><small >{t('wardrobe')}</small><h2 >{t('wardTitle')} <em >{t('wardEm')}</em></h2></div>
       <div><p >{t('wardText')}</p><span className="ward-note" >{t('direct')}</span></div>
     </div>
     <div className="ward-shell">
@@ -37,7 +37,7 @@ export default function Catalog({ initialCategory='All' }) {
       </aside>
       <div className="ward-main">
         <div className="wardtools">
-          <label>⌕ <input value={query} onChange={e => setQuery(e.target.value)} placeholder={t("findPiece")} aria-label="Search products" /></label>
+          <label>⌕ <input value={query} onChange={e => setQuery(e.target.value)} placeholder={t("findPiece")} aria-label={t("searchProducts")} /></label>
           <select value={sort} onChange={e => setSort(e.target.value)} aria-label={t("sort")}>
             <option value="featured" >{t('featured')}</option><option value="low" >{t('low')}</option><option value="high" >{t('high')}</option>
           </select>

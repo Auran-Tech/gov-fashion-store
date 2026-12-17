@@ -104,3 +104,8 @@
 .gov-language-item:hover,.gov-language-item[data-p-focused=true]{background:#dedfd4}
 html[dir=rtl] body{font-family:Arial,sans-serif}
 html[dir=rtl] .gov-language-panel{text-align:start}
+
+.gov-language-value{display:inline-flex;align-items:center;gap:4px}.gov-language-root:focus-within{outline:2px solid #203927;outline-offset:3px}.gov-language-panel{position:absolute;inset-inline-end:0;top:100%;animation:gov-language-in .16s ease-out}.gov-language-item[aria-selected=true]{font-weight:700}@keyframes gov-language-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+html[dir=rtl] :is(h1,h2,h3,small,button,input,select,textarea){font-family:Arial,sans-serif;letter-spacing:normal}html[dir=rtl] .gov-hero .mini select{margin-left:0;margin-inline-start:auto}html[dir=rtl] .gov-checkout-form input[type=tel],html[dir=rtl] .gov-checkout-form input[type=email]{direction:ltr;text-align:right}html[dir=rtl] .collection-track{direction:rtl}html[dir=rtl] .arrows svg,html[dir=rtl] .collection-arrow svg{transform:scaleX(-1)}
+@media(max-width:600px){.nav-actions{gap:3px}.nav-icon-link{padding:5px}.gov-language-root{font-size:11px}.gov-language-value{gap:2px}.gov-language-value svg{width:12px}}
+@media(prefers-reduced-motion:reduce){.gov-language-panel{animation:none}}

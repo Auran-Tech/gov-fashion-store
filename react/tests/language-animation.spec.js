@@ -17,3 +17,6 @@ test('migrates legacy bag and keeps quantities after reload',async({page})=>{
  await expect(page.locator('[data-cart-target] span')).toHaveText('3');
  await page.reload();await expect(page.locator('[data-cart-target] span')).toHaveText('3');
 });
+
+test('cart animation creates and removes the flying image',async({page})=>{await page.goto('/#shop');await page.locator('.tile .fold12').first().click();await page.locator('.tile .buy').first().click();await expect(page.locator('[data-fly-to-cart]')).toHaveCount(1);await expect(page.locator('[data-fly-to-cart]')).toHaveCount(0);});
+test('reduced motion skips flight without skipping cart action',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#shop');await page.locator('.tile .fold12').first().click();await page.locator('.tile .buy').first().click();await expect(page.locator('[data-fly-to-cart]')).toHaveCount(0);await expect(page.locator('[data-cart-target] span')).toHaveText('1');});

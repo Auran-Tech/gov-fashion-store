@@ -28,4 +28,4 @@ export const media = {
 };
 export const categories = ['All', 'Layers', 'Knitwear', 'Trousers', 'Essentials'];
 export const sizes = ['S', 'M', 'L', 'XL'];
-export const money = amount => 'EGP ' + amount.toLocaleString('en-US');
+export const money = amount => document.documentElement.lang === 'ar' ? amount.toLocaleString('ar-EG') + ' ج.م.' : 'EGP ' + amount.toLocaleString('en-US');

@@ -22,8 +22,8 @@ export default function Header() {
       <div className="announcement">{t('announcement')}</div>
       <header id="nav">
         <div className="nav-inner">
-          <a href="#home" aria-label="GOV home"><img src={media.logo} alt="GOV" /></a>
-          <nav id="menu" className={mobileOpen ? 'open' : ''} aria-label="Main navigation">
+          <a href="#home" aria-label={t("govHome")}><img src={media.logo} alt="GOV" /></a>
+          <nav id="menu" className={mobileOpen ? 'open' : ''} aria-label={t("navigation")}>
             {[['home','home'],['shop','shop'],['newArrivals','new-arrivals'],['offers','offers']].map(([label,route]) =>
               <a key={route} href={'#'+route} onClick={() => setMobileOpen(false)}>{t(label)}</a>)}
           </nav>
@@ -36,7 +36,7 @@ export default function Header() {
           </div>
         </div>
         {searchOpen && <form className="nav-search open" onSubmit={event => { event.preventDefault(); navigate(); }}>
-          <input autoFocus value={search} onChange={event => setSearch(event.target.value)} placeholder={t("find")} aria-label="Search products" />
+          <input autoFocus value={search} onChange={event => setSearch(event.target.value)} placeholder={t("find")} aria-label={t("searchProducts")} />
           <button type="submit">{t("search")}</button>
         </form>}
       </header>

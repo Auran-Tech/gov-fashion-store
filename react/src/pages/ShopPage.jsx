@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next';
 import Catalog from '../components/shop/Catalog';
 export default function ShopPage({ category='All' }) {
-  return <div className="shop-page"><div className="page gov-page-intro"><small>THE GOV WARDROBE</small><h1>Find your edit.</h1><p>Simple pieces. Personal style.</p></div><Catalog initialCategory={category}/></div>;
+  const {t}=useTranslation();
+  return <div className="shop-page"><div className="page gov-page-intro"><small>{t('shopIntro')}</small><h1>{t('shopTitle')}</h1><p>{t('shopSubtitle')}</p></div><Catalog initialCategory={category}/></div>;
 }

@@ -32,7 +32,7 @@ export default function ProductCard({ product, showOffer = false }) {
       </div>
       <div className="compact-fold">
         <div className="compact-controls">
-          <div className="sizes" role="group" aria-label={'Size for '+name}>
+          <div className="sizes" role="group" aria-label={t('size',{name})}>
             {sizes.map(size => <button key={size} type="button" className={size===selectedSize?'active':''} aria-pressed={size===selectedSize} onClick={() => setSelectedSize(size)}>{size}</button>)}
           </div>
           <button className="buy" onClick={add}>{added ? t('added') : t('add')}</button>
