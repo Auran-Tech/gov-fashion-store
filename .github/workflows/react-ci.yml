@@ -5,6 +5,9 @@ on:
     paths: ['react/**', '.github/workflows/react-ci.yml']
   pull_request:
     paths: ['react/**', '.github/workflows/react-ci.yml']
+concurrency:
+  group: gov-react-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
