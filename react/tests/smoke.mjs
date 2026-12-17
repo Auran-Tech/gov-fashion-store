@@ -37,7 +37,7 @@ try{
  await page.locator('select[name="governorate"]').selectOption({label:'Cairo'});
  await page.locator('input[name="city"]').fill('Cairo');
  await page.locator('textarea[name="address"]').fill('Demo address');
- await page.locator('button[type="submit"]').click();
+ await page.locator('form.form14 button[type="submit"]').click();
  await page.waitForURL(/#confirmation$/);
  assert((await page.locator('.success14').innerText()).includes('No real purchase'),'Demo confirmation failed');
  assert(await page.locator('#count').innerText()==='0','Cart not emptied');
