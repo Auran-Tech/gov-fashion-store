@@ -59,7 +59,6 @@ export default function LanguageSwitcher() {
           <button key={item.code} ref={element => { options.current[index] = element; }} type="button"
             role="menuitemradio" aria-checked={current === item.code} tabIndex={-1}
             className="gov-language-choice" onClick={() => { i18n.changeLanguage(item.code); close(); }}>
-            <span className="gov-language-option-code">{item.code.toUpperCase()}</span>
             <span lang={item.code} dir="auto">{item.label}</span>
             {current === item.code && <svg aria-hidden="true" className="gov-language-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m3 8 3 3 7-7" strokeLinecap="round" strokeLinejoin="round"/></svg>}
           </button>
