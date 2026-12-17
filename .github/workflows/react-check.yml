@@ -25,6 +25,8 @@ jobs:
           node-version: '22'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Test cart and wishlist behavior
+        run: npm test
       - name: Build React storefront
         run: npm run build
       - name: Verify production assets
