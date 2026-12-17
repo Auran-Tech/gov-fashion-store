@@ -1,0 +1,73 @@
+name: React storefront build
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gov-react-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches:
+      - feat/react-storefront-migration
+      - main
+    paths:
+      - 'react/**'
+      - '.github/workflows/react-check.yml'
+      - 'index.html'
+      - 'assets/**'
+  pull_request:
+    paths:
+      - 'react/**'
+      - '.github/workflows/react-check.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: react
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Test cart and wishlist behavior
+        run: npm test
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Browser interaction and visual-reference tests
+        run: npm run test:e2e
+      - name: Build React storefront
+        run: npm run build
+      - name: Verify production assets
+        run: |
+          test -f dist/index.html
+          test -f dist/assets/logo.png
+          test -f dist/assets/hoodie.jpg
+      - name: Stage compiled React site for GitHub Pages on migration branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/react-storefront-migration'
+        working-directory: .
+        run: |
+          cp react/dist/index.html index.html
+          mkdir -p assets
+          cp -R react/dist/assets/. assets/
+          git add index.html assets/
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'build: stage verified React storefront for GitHub Pages'
+            git push origin HEAD:feat/react-storefront-migration
+          fi
+      - name: Upload browser reference screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gov-react-browser-qa
+          path: |
+            react/test-results
+            react/playwright-report
+          if-no-files-found: ignore

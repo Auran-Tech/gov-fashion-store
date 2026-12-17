@@ -1,0 +1,94 @@
+/* GOV React migration: focused layout glue, original V18 design tokens and effects live in legacy.css. */
+#app{min-height:70vh}
+.gov-hero{min-height:700px}
+.gov-hero .model-stage{min-height:490px;position:relative;width:100%;height:100%;display:grid;place-items:center}
+.gov-hero .model-stage .model{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease;transform:translateY(10px)}
+.gov-hero .model-stage .model.current{opacity:1;transform:translateY(0)}
+.gov-hero .stage-label{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;letter-spacing:.16em}
+.gov-hero .look-thumbs{display:flex;gap:8px;margin-top:15px}
+.gov-hero .look-thumbs button{width:60px;height:70px;overflow:hidden;border:1px solid #cfc7b8;border-radius:5px;opacity:.65}
+.gov-hero .look-thumbs button.active{opacity:1;border:2px solid #203927}
+.gov-hero .look-thumbs img{width:100%;height:100%;object-fit:cover}
+.gov-hero .mini select{margin-left:auto}
+.nav-icon-link{display:inline-flex;align-items:center;gap:5px;padding:10px;font-size:22px;text-decoration:none}
+.nav-icon-link span{font-size:11px}
+.gov-page-intro{min-height:unset;padding-bottom:0}
+.gov-page-intro h1{margin:15px 0;font-size:clamp(3rem,7vw,6rem)}
+.gov-page-intro p{margin-top:12px}
+.shop-page .wardrobe11{padding-top:40px}
+.gov-list-page{min-height:65vh;padding:65px 6%;max-width:1500px;margin:auto}
+.gov-list-page>h1{font-size:clamp(3.4rem,7vw,6.6rem);margin:15px 0 10px}
+.gov-list-page>small{font-size:11px;letter-spacing:.17em}
+.gov-list-page>p{margin:0 0 35px;color:#687367}
+.gov-list-page>.rack{margin-top:35px}
+.gov-empty{text-align:center;background:#eee9df;border:1px solid #ded8cd;padding:60px 20px;margin:35px 0}
+.gov-empty h2{font-size:clamp(2rem,5vw,4rem)}
+.gov-empty p{margin:16px 0 25px}
+.gov-empty .primary{margin-top:10px}
+.gov-cart-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.45fr);gap:40px;align-items:start;margin-top:32px}
+.gov-cart-items{background:#fffdf8;padding:12px 28px}
+.gov-cart-item{display:grid;grid-template-columns:100px 1fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid #ded8cd}
+.gov-cart-item:last-child{border:0}
+.gov-cart-item>a img{width:100px;height:140px;object-fit:cover}
+.gov-cart-item h3{font:26px Georgia,serif;margin:0 0 7px}
+.gov-cart-item p{font-size:13px;margin:0 0 18px}
+.gov-cart-item strong{align-self:start;font-size:14px;white-space:nowrap}
+.gov-cart-item .quantity14{display:inline-flex;align-items:center;gap:14px;border:1px solid #d7d1c4}
+.gov-cart-item .quantity14 button{padding:8px 12px}
+.gov-cart-item .remove14{display:block;text-decoration:underline;font-size:12px;margin-top:10px}
+.gov-order-summary{background:#fffdf8;border:1px solid #ded8cd;padding:28px}
+.gov-order-summary>small{display:block;margin-bottom:28px}
+.gov-order-summary>div{display:flex;justify-content:space-between;gap:12px;margin:12px 0;font-size:13px}
+.gov-order-summary .gov-order-total{border-top:1px solid #ded8cd;padding-top:20px;font-size:18px;margin-top:25px}
+.gov-order-summary .primary{display:flex;width:100%;margin-top:24px}
+.gov-order-summary p{font-size:12px;opacity:.65;margin:15px 0 0}
+.gov-checkout-form{background:#fffdf8;padding:30px;border:1px solid #ded8cd;display:grid;gap:14px}
+.gov-checkout-form h3{font:24px Georgia,serif;margin:20px 0 5px}
+.gov-checkout-form h3:first-child{margin-top:0}
+.gov-checkout-form label{font-size:12px;display:flex;flex-direction:column;gap:8px}
+.gov-checkout-form input,.gov-checkout-form select,.gov-checkout-form textarea{width:100%;border:1px solid #d3cbbc;border-radius:0;padding:12px;background:#fdfbf7;color:#203927}
+.gov-form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.gov-checkout-form .primary{margin-top:12px}
+.gov-checkout-form .notice14{font-size:12px;line-height:1.55}
+.gov-product-page{padding:60px 6%;max-width:1500px;margin:auto}
+.gov-product-detail{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center;margin:30px 0 80px}
+.gov-detail-image{min-height:500px;background:#e9e2d5}
+.gov-detail-image img{width:100%;height:min(70vw,730px);min-height:500px;object-fit:cover}
+.gov-detail-info{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.gov-detail-info h1{font-size:clamp(3rem,6vw,6rem)}
+.gov-detail-info p{line-height:1.6;max-width:530px}
+.gov-detail-info .primary{width:100%;max-width:450px}
+.gov-detail-info .sizes{display:flex;gap:8px}
+.gov-detail-info .sizes button{width:43px;height:43px;border:1px solid #b8b2a6}
+.gov-detail-info .sizes button.active{background:#203927;color:white}
+.gov-detail-info details{width:100%;border-top:1px solid #cec9be;padding:14px 0}
+.gov-detail-info summary{cursor:pointer}
+.recommend14{padding:45px 0}
+.recommend14 h2{margin-bottom:25px}
+.editbanner17{margin-top:20px}
+.editheading17{margin-top:60px}
+.empty-products{padding:35px;text-align:center}
+.gov-editorial img{max-height:550px;object-fit:cover}
+.gov-editorial div{padding:70px 10%}
+.gov-editorial h2{font-size:clamp(2.5rem,5vw,5.4rem)}
+.gov-editorial p{margin-top:20px}
+.gov-editorial a{margin-top:25px}
+#app .collection-tile{display:block;text-decoration:none}
+#app .collection-tile span{pointer-events:none}
+@media(max-width:850px){
+  .gov-hero{min-height:unset}
+  .gov-hero .model-stage{min-height:420px}
+  .gov-cart-layout,.gov-product-detail{grid-template-columns:1fr}
+  .gov-order-summary{max-width:none}
+  .gov-detail-image img{height:580px}
+}
+@media(max-width:600px){
+  .gov-list-page,.gov-product-page{padding:35px 5%}
+  .gov-form-row{grid-template-columns:1fr}
+  .gov-cart-items{padding:10px}
+  .gov-cart-item{grid-template-columns:85px 1fr;gap:12px}
+  .gov-cart-item>a img{width:85px;height:115px}
+  .gov-cart-item strong{grid-column:2}
+  .gov-hero .model-stage{min-height:350px}
+}
+@media(prefers-reduced-motion:reduce){.gov-hero .model-stage .model{transition:none;transform:none}}
