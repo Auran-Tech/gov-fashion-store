@@ -111,3 +111,17 @@ html[dir=rtl] :is(h1,h2,h3,small,button,input,select,textarea){font-family:Arial
 @media(prefers-reduced-motion:reduce){.gov-language-panel{animation:none}}
 
 .gov-language-native{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;max-width:90px;padding:4px 0}.gov-language-native:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* GOV editorial language menu */
+#nav .gov-language-switcher{position:relative;display:inline-flex;flex-shrink:0;color:#203927;z-index:30}
+#nav .gov-language-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 10px;border:1px solid #cfcbbd;border-radius:24px;background:transparent;color:inherit;cursor:pointer;transition:background .18s,border-color .18s;white-space:nowrap}
+#nav .gov-language-button:hover,#nav .gov-language-button[aria-expanded=true]{background:#e8e9df;border-color:#203927}
+.gov-language-code{font:600 11px/1 Arial,sans-serif;letter-spacing:.06em}
+.gov-language-chevron{transition:transform .18s}.gov-language-button[aria-expanded=true] .gov-language-chevron{transform:rotate(180deg)}
+#nav .gov-language-menu{position:absolute;inset-inline-end:0;top:calc(100% + 12px);width:182px;padding:7px;background:#fffdf8;border:1px solid #ded8cd;border-radius:12px;box-shadow:0 12px 32px #20392720;animation:gov-language-in .18s ease-out;z-index:1500;text-align:start}
+.gov-language-heading{font:600 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:#697469;padding:9px 9px 7px}
+#nav .gov-language-choice{display:grid;grid-template-columns:29px 1fr 15px;gap:8px;align-items:center;width:100%;padding:10px 8px;border:0;border-radius:6px;background:transparent;color:#203927;text-align:start;font:500 13px/1.4 Arial,sans-serif;cursor:pointer}
+#nav .gov-language-choice[aria-checked=true]{background:#e8ece2;font-weight:600}#nav .gov-language-choice:hover{background:#efeee7}.gov-language-option-code{font-size:10px;color:#657362}.gov-language-check{justify-self:end}
+#nav .gov-language-button:focus-visible,#nav .gov-language-choice:focus-visible{outline:2px solid #203927;outline-offset:2px}
+@media(max-width:600px){#nav .gov-language-button{min-height:38px;padding:0 6px;gap:4px}#nav .gov-language-button>svg:first-child{width:14px}.gov-language-chevron{width:9px}.gov-language-code{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#nav .gov-language-menu{animation:none}.gov-language-chevron,#nav .gov-language-button{transition:none}}
