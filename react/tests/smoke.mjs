@@ -4,6 +4,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {mkdir} from 'node:fs/promises';
 
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4173'],{stdio:'ignore'});
+const legacyServer=spawn('python3',['-m','http.server','4174','--bind','127.0.0.1','--directory','..'],{stdio:'ignore'});
 let browser;
 const base='http://127.0.0.1:4173/gov-fashion-store/';
 async function waitServer(){
@@ -11,6 +12,7 @@ async function waitServer(){
  throw new Error('Vite preview did not start');
 }
 function assert(x,message){if(!x)throw new Error(message)}
+async function revealAll(page){await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=650){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,35))}window.scrollTo(0,0)});await page.waitForTimeout(950)}
 try{
  await waitServer();
  browser=await chromium.launch({headless:true});
@@ -67,12 +69,24 @@ try{
  await page.locator('.menu-toggle').waitFor({state:'visible'});
  assert(await page.locator('.menu-toggle').isVisible(),'Responsive menu missing');
  await mkdir('test-results',{recursive:true});
+ await revealAll(page);
  await page.screenshot({path:'test-results/react-mobile.png',fullPage:true});
  await page.setViewportSize({width:1440,height:900});
+ await revealAll(page);
  await page.screenshot({path:'test-results/react-desktop.png',fullPage:true});
+ const original=await browser.newPage({viewport:{width:1440,height:900}});
+ await original.goto('http://127.0.0.1:4174/GOV-V18.html#home',{waitUntil:'domcontentloaded'});
+ await original.locator('.model.current').waitFor();
+ await revealAll(original);
+ await original.screenshot({path:'test-results/original-desktop.png',fullPage:true});
+ await original.setViewportSize({width:390,height:844});
+ await revealAll(original);
+ await original.screenshot({path:'test-results/original-mobile.png',fullPage:true});
+ await original.close();
  assert(errors.length===0,'Browser errors: '+errors.join(' | '));
  console.log('PASS: React build, lookbook, sizes, bag, persistence, checkout, filters, wishlist, responsive navigation');
 } finally {
  await browser?.close();
  server.kill('SIGTERM');
+ legacyServer.kill('SIGTERM');
 }
