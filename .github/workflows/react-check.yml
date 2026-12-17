@@ -7,9 +7,12 @@ on:
   push:
     branches:
       - feat/react-storefront-migration
+      - main
     paths:
       - 'react/**'
       - '.github/workflows/react-check.yml'
+      - 'index.html'
+      - 'assets/**'
   pull_request:
     paths:
       - 'react/**'
