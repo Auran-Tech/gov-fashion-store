@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { reducer, CART_KEY, WISHLIST_KEY } from './storeReducer';
+import { reducer, CART_KEY, WISHLIST_KEY } from './storeReducer.js';
 
 const empty = () => ({ cart: [], wishlist: [], order: null });
 
