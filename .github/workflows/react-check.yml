@@ -27,6 +27,10 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Test cart and wishlist behavior
         run: npm test
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Browser interaction and visual-reference tests
+        run: npm run test:e2e
       - name: Build React storefront
         run: npm run build
       - name: Verify production assets
@@ -34,3 +38,12 @@ jobs:
           test -f dist/index.html
           test -f dist/assets/logo.png
           test -f dist/assets/hoodie.jpg
+      - name: Upload browser reference screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gov-react-browser-qa
+          path: |
+            react/test-results
+            react/playwright-report
+          if-no-files-found: ignore
