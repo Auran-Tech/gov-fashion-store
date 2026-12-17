@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from 'react';
+import { reducer, CART_KEY, WISHLIST_KEY } from './storeReducer';
 
 const StoreContext = createContext(null);
 function load(key) {
@@ -6,7 +7,6 @@ function load(key) {
   catch { return []; }
 }
 const initial = () => ({ cart: load(CART_KEY), wishlist: load(WISHLIST_KEY), order: null });
-import { reducer, CART_KEY, WISHLIST_KEY } from './storeReducer';
 
 export function StoreProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, initial);
