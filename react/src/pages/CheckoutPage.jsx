@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { money, products } from '../data/products';
 import { useStore } from '../store/StoreProvider';
 import { OrderSummary } from './CartPage';
@@ -6,7 +5,6 @@ const governors=['Cairo','Giza','Alexandria','Qalyubia','Sharqia','Dakahlia','Ot
 
 export default function CheckoutPage() {
   const { cart, completeOrder }=useStore();
-  const [submitted,setSubmitted]=useState(false);
   if(!cart.length) return <section className="page14 gov-list-page">
     <h1>Your bag is empty.</h1><p>Choose pieces before checkout.</p><a href="#shop" className="primary">Explore the collection ↗</a>
   </section>;
@@ -15,7 +13,6 @@ export default function CheckoutPage() {
     if (!e.currentTarget.reportValidity()) return;
     const total=cart.reduce((sum,x)=>sum+products[x.i].price*x.qty,0);
     completeOrder({id:'GOV-'+Date.now().toString().slice(-6),total});
-    setSubmitted(true);
     window.location.hash='confirmation';
   }
   return <section className="page14 gov-list-page">
