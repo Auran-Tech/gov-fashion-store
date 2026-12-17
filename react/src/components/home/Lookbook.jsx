@@ -1,3 +1,4 @@
+import { flyToCart } from '../../animations/flyToCart';
 import { useState } from 'react';
 import { looks, products, money, sizes } from '../../data/products';
 import { useStore } from '../../store/StoreProvider';
@@ -8,7 +9,8 @@ export default function Lookbook() {
   const [added, setAdded] = useState(false);
   const { addItem } = useStore();
   const look = looks[active];
-  function addLook() {
+  function addLook(event) {
+    event.currentTarget.closest('#outfit')?.querySelectorAll('.mini img').forEach(flyToCart);
     look.products.forEach(id => addItem(id, selected[id] || 'M'));
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1100);

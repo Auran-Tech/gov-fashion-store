@@ -1,3 +1,4 @@
+import { flyToCart } from '../animations/flyToCart';
 import { useState } from 'react';
 import { money, products, sizes } from '../data/products';
 import { useStore } from '../store/StoreProvider';
@@ -13,7 +14,7 @@ export default function ProductPage({ id }) {
     <div className="gov-product-detail"><div className="gov-detail-image"><img src={product.image} alt={product.name}/></div>
       <div className="gov-detail-info"><small>GOV / {product.category.toUpperCase()}</small><h1>{product.name}</h1><p>{money(product.price)}</p><p>Everyday style, curated by GOV. Concept product for this interactive storefront.</p>
         <small>SELECT SIZE</small><div className="sizes">{sizes.map(x=><button key={x} className={x===size?'active':''} aria-pressed={x===size} onClick={()=>setSize(x)}>{x}</button>)}</div>
-        <button className="primary" onClick={()=>addItem(product.id,size)}>Add to bag · {money(product.price)} ↗</button>
+        <button className="primary" onClick={event=>{flyToCart(event.currentTarget.closest('.gov-product-detail')?.querySelector('img'));addItem(product.id,size);}}>Add to bag · {money(product.price)} ↗</button>
         <button className="under" onClick={()=>toggleWishlist(product.id)}>{wishlist.includes(product.id)?'♥ Saved piece':'♡ Save piece'}</button>
         <details><summary>Size & sizing</summary><p>Sample sizes S–XL. Final measurements supplied by the store.</p></details>
         <details><summary>Delivery & returns</summary><p>Demo policy only.</p></details>

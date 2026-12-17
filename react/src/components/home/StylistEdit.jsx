@@ -1,3 +1,4 @@
+import { flyToCart } from '../../animations/flyToCart';
 import { useState } from 'react';
 import { media, products, money, sizes } from '../../data/products';
 import { useStore } from '../../store/StoreProvider';
@@ -9,11 +10,13 @@ export default function StylistEdit() {
   const [added, setAdded] = useState(false);
   const { addItem } = useStore();
 
-  function addPiece(id) {
+  function addPiece(id, source) {
+    flyToCart(source);
     addItem(id, selected[id] || 'M');
   }
 
-  function addBoth() {
+  function addBoth(event) {
+    event.currentTarget.closest('.feature-copy')?.querySelectorAll('.mini img').forEach(flyToCart);
     pieces.forEach(item => addPiece(item.id));
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1100);
@@ -38,7 +41,7 @@ export default function StylistEdit() {
         <select value={selected[item.id]} onChange={e => setSelected(previous => ({...previous,[item.id]:e.target.value}))} aria-label={'Size for '+item.name}>
           {sizes.map(size => <option key={size}>{size}</option>)}
         </select>
-        <button className="piece-add" aria-label={'Add '+item.name+' to bag'} onClick={() => addPiece(item.id)}>+</button>
+        <button className="piece-add" aria-label={'Add '+item.name+' to bag'} onClick={event => addPiece(item.id,event.currentTarget.closest('.mini')?.querySelector('img'))}>+</button>
       </div>)}
       <button className="buy" onClick={addBoth}>{added ? '✓ Look added' : 'Add both · '+money(pieces.reduce((n,p)=>n+p.price,0))} <span>＋</span></button>
     </div>
