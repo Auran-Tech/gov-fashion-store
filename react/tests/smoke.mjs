@@ -3,7 +3,7 @@ import {spawn} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
 import {mkdir} from 'node:fs/promises';
 
-const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4173'],{stdio:['ignore','pipe','pipe']});
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4173'],{stdio:'ignore'});
 let browser;
 const base='http://127.0.0.1:4173/gov-fashion-store/';
 async function waitServer(){
@@ -15,6 +15,7 @@ try{
  await waitServer();
  browser=await chromium.launch({headless:true});
  const page=await browser.newPage({viewport:{width:1440,height:900}});
+ page.setDefaultTimeout(12000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'#home',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('.hero .model.current');
