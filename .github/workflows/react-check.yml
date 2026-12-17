@@ -1,5 +1,8 @@
 name: React storefront build
 
+permissions:
+  contents: write
+
 on:
   push:
     branches:
@@ -38,6 +41,20 @@ jobs:
           test -f dist/index.html
           test -f dist/assets/logo.png
           test -f dist/assets/hoodie.jpg
+      - name: Stage compiled React site for GitHub Pages on migration branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/react-storefront-migration'
+        working-directory: .
+        run: |
+          cp react/dist/index.html index.html
+          mkdir -p assets
+          cp -R react/dist/assets/. assets/
+          git add index.html assets/
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'build: stage verified React storefront for GitHub Pages'
+            git push origin HEAD:feat/react-storefront-migration
+          fi
       - name: Upload browser reference screenshots
         if: always()
         uses: actions/upload-artifact@v4
