@@ -3,6 +3,10 @@ name: React storefront build
 permissions:
   contents: write
 
+concurrency:
+  group: gov-react-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
