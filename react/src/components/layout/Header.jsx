@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { media } from '../../data/products';
+import Icon from '../ui/Icon';
 import { useStore } from '../../store/StoreProvider';
 
 export default function Header() {
@@ -24,10 +25,10 @@ export default function Header() {
               <a key={route} href={'#'+route} onClick={() => setMobileOpen(false)}>{label}</a>)}
           </nav>
           <div className="nav-actions">
-            <button onClick={() => setSearchOpen(!searchOpen)} aria-label="Search">⌕</button>
-            <a href="#wishlist" aria-label="Wishlist" className="nav-icon-link">♡ <span>{wishlist.length}</span></a>
-            <a href="#cart" aria-label="Shopping bag" className="nav-icon-link">♧ <span>{cartCount}</span></a>
-            <button className="menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu" aria-expanded={mobileOpen}>☰</button>
+            <button onClick={() => setSearchOpen(!searchOpen)} aria-label="Search"><Icon name="search"/></button>
+            <a href="#wishlist" aria-label="Wishlist" className="nav-icon-link"><Icon name="heart"/><span>{wishlist.length}</span></a>
+            <a href="#cart" aria-label="Shopping bag" className="nav-icon-link"><Icon name="bag"/><span>{cartCount}</span></a>
+            <button className="menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu" aria-expanded={mobileOpen}><Icon name="menu"/></button>
           </div>
         </div>
         {searchOpen && <form className="nav-search open" onSubmit={event => { event.preventDefault(); navigate(); }}>
